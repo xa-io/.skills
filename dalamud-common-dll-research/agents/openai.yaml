@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dalamud Common DLL Research"
+  short_description: "Check launcher DLL identity and integrity"
+  default_prompt: "Use $dalamud-common-dll-research to compare these launcher DLL copies with the trusted release."

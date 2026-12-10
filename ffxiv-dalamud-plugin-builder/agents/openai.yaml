@@ -1,0 +1,4 @@
+interface:
+  display_name: "FFXIV Dalamud Plugin Builder"
+  short_description: "Maintain and verify Dalamud plugins"
+  default_prompt: "Use $ffxiv-dalamud-plugin-builder to implement and verify the requested change in the selected plugin checkout."

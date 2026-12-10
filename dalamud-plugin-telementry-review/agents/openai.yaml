@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dalamud Plugin Telemetry Review"
+  short_description: "Trace plugin data sharing in source and shipped DLLs"
+  default_prompt: "Use $dalamud-plugin-telementry-review to download and review these plugin repositories for exact outgoing data, destinations, effective opt-outs, and source/DLL differences, then open the findings in the local report website."

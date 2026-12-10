@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>$title</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1419;--surface:#142128;--edged:#1a2a32;--line:#2a424b;--text:#e9f2f2;--muted:#a1bac2;--teal:#88e6d0;--pink:#ff9d9b;--yellow:#f3ce87}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+main{width:min(calc(100% - 44px),1230px);margin:42px auto 68px}
+header{margin-bottom:24px;padding:0 0 21px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,6vw,55px);letter-spacing:-.05em;line-height:1.06;margin:0 0 12px}
+h3{margin:0 0 12px;font-size:17px} h3 span{color:var(--teal);font-size:12px;margin-inline-start:8px}
+p{margin:6px 0;color:var(--muted)} a{color:var(--teal);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin:0 0 12px}
+.filters{display:flex;flex-wrap:wrap;gap:7px}
+button,input{font:inherit;color:var(--text);border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:8px 12px}
+button{cursor:pointer} button:hover,button[aria-pressed=true]{background:#23483f;border-color:#437d72;color:#d6fff4}
+button small{color:var(--muted);margin-inline-start:6px}
+input{display:block;width:min(320px,100%)} label{color:var(--muted);font-size:12px}
+.row{margin:6px 0;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow-wrap:anywhere}
+.line{display:grid;grid-template-columns:minmax(135px,1.1fr) minmax(140px,.9fr) minmax(190px,1.7fr) minmax(88px,max-content);gap:10px;align-items:center;padding:11px 14px}
+summary.line{cursor:pointer}summary.line:hover,.row[open]>.line{background:var(--edged);border-radius:7px}summary.line::-webkit-details-marker{display:none}
+summary.line .name::before{content:"›";color:var(--teal);margin-inline-end:8px} .row[open] .name::before{content:"⌄"}
+.name{font-weight:700}.kind,.version{color:var(--muted);font-size:13px}
+.badges{justify-self:end;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.badge{padding:2px 7px;border-radius:5px;font-size:12px;font-weight:700}
+.badge.outbound{color:var(--pink);background:#432827}.badge.lan{color:var(--teal);background:#1a4137}.badge.local{color:#bbd9ff;background:#20344d}.pass{color:var(--teal);background:#1a4137}.unresolved{color:var(--yellow);background:#403521}
+.finding{padding:16px 18px;border-top:1px solid var(--line)}
+dl{display:grid;grid-template-columns:145px 1fr;gap:7px 12px;margin:0}
+dt{color:var(--muted)}dd{margin:0}.evidence{font-size:13px;margin-top:11px;display:flex;gap:9px;flex-wrap:wrap}
+.servers,.fields{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:5px 8px}
+.servers code{display:inline-block;background:#1a3439;color:#b5f5e6;border-radius:5px;padding:3px 7px;overflow-wrap:anywhere}
+.fields{display:grid;gap:4px}
+.fields strong{display:inline-block;color:var(--text);font-size:13px;margin-right:6px}
+.fields span{color:var(--muted)}
+.gap{margin:0;border-top:1px solid var(--line);padding:13px 18px;color:var(--yellow)}.count{font-size:13px;margin-bottom:8px}
+footer{margin-top:20px;font-size:13px} footer a{margin-right:12px}
+[hidden]{display:none!important}
+@media(max-width:760px){main{width:calc(100% - 26px);margin-top:24px}.line{grid-template-columns:1fr auto;gap:3px 8px}.name{grid-column:1}.version,.kind{grid-column:1}.badges{grid-column:2;grid-row:1}.toolbar{display:grid}.toolbar input{width:100%}dl{grid-template-columns:1fr;gap:3px}dd{margin-bottom:8px}}
+</style>
+</head>
+<body><main>
+<header>
+  <h1>$title</h1>
+  <p>$plugins $plugin_label across $total $build_label. Outgoing reports, feature sharing, and retained player or activity data.</p>
+  <p>Outbound flags mark sends to service or peer endpoints. LAN only marks traffic limited to the local network. Local flags mark data stored, exported, or handed off on the device. A build can have multiple flags.</p>
+</header>
+<div class="toolbar">
+  <nav class="filters" aria-label="Filter review results">
+    <button data-view="all" aria-pressed="true">All <small>$total</small></button>
+    <button data-view="telemetry" aria-pressed="false">Telemetry <small>$telemetry</small></button>
+    <button data-view="outbound" aria-pressed="false">Outbound flagged <small>$outbound</small></button>
+    <button data-view="lan" aria-pressed="false">LAN only <small>$lan</small></button>
+    <button data-view="local" aria-pressed="false">Local flagged <small>$local</small></button>
+    <button data-view="pass" aria-pressed="false">Pass <small>$passes</small></button>
+    <button data-view="unresolved" aria-pressed="false">Coverage gaps <small>$gaps</small></button>
+  </nav>
+  <label>Search plugins or findings<input type="search" id="search" placeholder="Plugin, data, or destination"></label>
+</div>
+<p class="count" id="count" aria-live="polite">$total $build_label</p>
+<section aria-label="Plugin review results">
+$rows
+</section>
+<footer>$links</footer>
+</main>
+<script>
+const rows = [...document.querySelectorAll('[data-plugin]')].map(node => ({
+  node,
+  label: node.querySelector('.line').textContent.toLowerCase(),
+  findings: [...node.querySelectorAll('.finding')].map(finding => [finding, finding.textContent.toLowerCase()]),
+}));
+const buttons = [...document.querySelectorAll('[data-view]')];
+const search = document.querySelector('#search');
+const count = document.querySelector('#count');
+let view = 'all';
+function render() {
+  const words = search.value.toLowerCase().trim().split(/\s+/);
+  let shown = 0;
+  for (const {node, label, findings} of rows) {
+    const match = view === 'all'
+      || (view === 'telemetry' && node.dataset.telemetry === 'true')
+      || node.dataset.flags.split(' ').includes(view)
+      || (view === 'unresolved' && node.dataset.gap === 'true') || node.dataset.status === view;
+    const visibleData = [];
+    for (const [finding, text] of findings) {
+      const applicable = ['outbound', 'lan', 'local'].includes(view) ? finding.dataset.flag === view
+        : view === 'telemetry' ? finding.dataset.telemetry === 'true' : true;
+      finding.hidden = !applicable;
+      if (applicable) visibleData.push(text);
+    }
+    const searchable = [label, ...visibleData, node.querySelector('.gap')?.textContent.toLowerCase() ?? ''].join(' ');
+    node.hidden = !match || !words.every(word => searchable.includes(word));
+    shown += Number(!node.hidden);
+  }
+  count.textContent = shown + (shown === 1 ? ' build' : ' builds');
+}
+for (const button of buttons) button.addEventListener('click', () => {
+  view = button.dataset.view;
+  for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+  render();
+});
+search.addEventListener('input', render);
+</script>
+</body></html>

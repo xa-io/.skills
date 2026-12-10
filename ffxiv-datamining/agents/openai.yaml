@@ -1,0 +1,4 @@
+interface:
+  display_name: "FFXIV Datamining"
+  short_description: "Index game data and compare patches with evidence"
+  default_prompt: "Use $ffxiv-datamining to inspect the game-data index, report coverage and freshness, and perform the requested lookup or comparison."

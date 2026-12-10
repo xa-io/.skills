@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>${title} · Dalamud Telemetry</title>
+<style>
+:root {
+  color-scheme: dark;
+  --canvas: #0d141a;
+  --nav: #111c23;
+  --panel: #16222a;
+  --hover: #1d3038;
+  --border: #2b414a;
+  --text: #e9f1f2;
+  --muted: #a4b9c1;
+  --accent: #80e4d1;
+}
+* { box-sizing: border-box }
+html { scroll-padding: 24px }
+body { margin: 0; background: var(--canvas); color: var(--text); font: 15px/1.65 "Segoe UI", system-ui, sans-serif }
+a { color: var(--accent); text-underline-offset: 3px }
+a:hover { color: #cafff4 }
+a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+.shell { display: grid; grid-template-columns: 230px minmax(0,1fr); min-height: 100vh }
+.sidebar { position: sticky; top: 0; align-self: start; height: 100vh; background: var(--nav); border-right: 1px solid var(--border); padding: 36px 20px }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; line-height: 1.15; font-size: 17px }
+.mark { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; border: 1px solid #4f928d; border-radius: 9px; background: #193332; color: var(--accent); font: 700 19px/1 Consolas, monospace }
+nav { display: grid; gap: 4px; margin-top: 35px }
+nav a { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 7px; color: var(--muted); text-decoration: none; font-size: 13px }
+nav a:hover, nav a[aria-current] { background: var(--hover); color: var(--accent) }
+nav .back { margin-bottom: 13px; color: var(--accent) }
+main { min-width: 0; width: 100%; max-width: 1510px; margin-inline: auto; padding: 45px clamp(20px, 5vw, 76px) 76px }
+header { margin: 0 0 32px; padding: 0 0 26px; border-bottom: 1px solid var(--border) }
+header p { margin: 12px 0 0; color: var(--muted) }
+h1 { margin: 5px 0 9px; font-size: clamp(34px, 6vw, 58px); line-height: 1.08; letter-spacing: -.05em; overflow-wrap: anywhere }
+h2 { margin: 0 0 14px; font-size: 22px; letter-spacing: -.02em }
+h3 { margin: 26px 0 8px; font-size: 17px }
+h4 { margin: 16px 0 7px; font-size: 13px; color: var(--accent) }
+p { margin: 10px 0 }
+.eyebrow { font: 700 11px/1.5 Consolas, monospace; letter-spacing: .105em; text-transform: uppercase; color: var(--accent); overflow-wrap: anywhere }
+.metadata { display: flex; flex-wrap: wrap; gap: 7px; font-size: 12px; color: var(--muted) }
+.metadata > * { padding: 2px 8px; border-radius: 5px; border: 1px solid var(--border) }
+.panel { margin: 0 0 18px; padding: clamp(17px,3vw,29px); border: 1px solid var(--border); border-radius: 12px; background: var(--panel); overflow-wrap: anywhere }
+.prose ul { padding-left: 22px }
+.prose li { margin: 10px 0 }
+code, pre { font-family: Consolas, monospace; font-size: .89em; color: #c0e8df }
+pre { white-space: pre-wrap; background: var(--canvas); padding: 13px; border: 1px solid var(--border); border-radius: 6px }
+.table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: 8px; margin-top: 12px }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px }
+th, td { padding: 10px 12px; vertical-align: top; min-width: 115px }
+th { background: var(--hover) }
+td { border-top: 1px solid var(--border) }
+.search { display: grid; max-width: 520px; gap: 5px; font-weight: 600; font-size: 13px }
+input { width: 100%; min-width: 0; padding: 11px 12px; font: inherit; color: var(--text); background: var(--canvas); border: 1px solid var(--border); border-radius: 7px }
+input::placeholder { color: var(--muted); font-weight: 400 }
+.filter-status, .empty { color: var(--muted); font-size: 13px }
+.cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(240px,100%),1fr)); gap: 12px }
+.card { min-width: 0; display: flex; flex-direction: column; padding: 21px; gap: 11px; border: 1px solid var(--border); border-radius: 10px; color: var(--text); background: var(--panel); text-decoration: none; overflow-wrap: anywhere }
+.card:hover { color: var(--text); background: var(--hover); border-color: #5a8b8d }
+.card strong { font-size: 21px; letter-spacing: -.02em; line-height: 1.2 }
+.card-link { margin-top: auto; color: var(--accent); font-size: 13px }
+.record { margin: 7px 0; border: 1px solid var(--border); border-radius: 7px; background: var(--canvas) }
+summary { cursor: pointer; padding: 10px 13px }
+summary:hover { background: var(--hover); border-radius: 7px }
+summary span, summary code { margin-left: 8px }
+summary code { color: var(--muted) }
+.tag { white-space: normal; color: var(--accent); font-size: 12px }
+.nested { margin: 6px 12px 10px; border-left: 1px solid var(--border) }
+.record h4 { margin-left: 14px }
+dl { display: grid; grid-template-columns: minmax(106px, 160px) minmax(0,1fr); padding: 0 13px 10px; gap: 6px 15px; font-size: 13px }
+dt { color: var(--muted) }
+dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
+.files { display: flex; flex-wrap: wrap; gap: 10px }
+.file { padding: 8px 12px; border: 1px solid var(--border); border-radius: 7px; text-decoration: none; font-size: 13px }
+[hidden] { display: none !important }
+@media (max-width: 780px) {
+  .shell { display: block }
+  .sidebar { position: static; height: auto; padding: 16px 20px; border: 0; border-bottom: 1px solid var(--border) }
+  nav { display: flex; flex-wrap: wrap; margin-top: 12px; gap: 1px 4px }
+  nav .back { margin-bottom: 0 }
+  main { padding-top: 26px }
+}
+@media (max-width: 440px) { dl { grid-template-columns: 1fr; gap: 2px } dd { margin-bottom: 7px } summary code { display: block; margin-left: 19px } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="mark" aria-hidden="true">∿</span><span>Dalamud<br>Telemetry</span></div>
+    <nav aria-label="Report navigation">${navigation}</nav>
+  </aside>
+  <main>${body}</main>
+</div>
+<script>
+for (const section of document.querySelectorAll('[data-collection]')) {
+  const input = section.querySelector('[data-filter]');
+  if (!input) continue;
+  const status = section.querySelector('[data-result]');
+  const records = [...section.querySelectorAll('[data-record]')].map(node => [node, node.textContent.toLowerCase()]);
+  const update = () => {
+    const words = input.value.trim().toLowerCase().split(/\s+/);
+    let shown = 0;
+    for (const [node, text] of records) {
+      node.hidden = !words.every(word => text.includes(word));
+      shown += Number(!node.hidden);
+    }
+    status.textContent = shown + ' of ' + records.length + (section.id === 'reports' ? ' reviews' : ' records');
+  };
+  input.addEventListener('input', update);
+  if (input.value) update();
+}
+</script>
+</body>
+</html>

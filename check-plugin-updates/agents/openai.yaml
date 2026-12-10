@@ -1,0 +1,4 @@
+interface:
+  display_name: "Check Plugin Updates"
+  short_description: "Review a Dalamud plugin's upstream changes"
+  default_prompt: "Use $check-plugin-updates to compare the named plugin's installed version with its current upstream release."

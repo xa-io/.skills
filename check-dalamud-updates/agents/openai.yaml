@@ -1,0 +1,4 @@
+interface:
+  display_name: "Check Dalamud Updates"
+  short_description: "Review framework releases and plugin compatibility"
+  default_prompt: "Use $check-dalamud-updates to compare the selected release and channel against the previous observation and report impacts for the supplied plugins."

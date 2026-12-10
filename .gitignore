@@ -1,0 +1,122 @@
+# Public release allowlist. Every file and directory starts ignored.
+*
+# Add exceptions here only for individually approved repository-relative paths.
+# For a nested file, allow traversal of its exact parent directories first.
+# Use root-anchored exceptions and keep sibling files ignored.
+
+# Approved package paths
+!/SKILLS.md
+!/check-dalamud-updates/
+!/check-dalamud-updates/agents/
+!/check-dalamud-updates/references/
+!/check-dalamud-updates/scripts/
+!/check-dalamud-updates/tests/
+!/check-plugin-updates/
+!/check-plugin-updates/agents/
+!/check-plugin-updates/references/
+!/check-plugin-updates/scripts/
+!/check-plugin-updates/tests/
+!/dalamud-common-dll-research/
+!/dalamud-common-dll-research/agents/
+!/dalamud-common-dll-research/references/
+!/dalamud-common-dll-research/scripts/
+!/ffxiv-dalamud-plugin-builder/
+!/ffxiv-dalamud-plugin-builder/agents/
+!/ffxiv-dalamud-plugin-builder/references/
+!/ffxiv-datamining/
+!/ffxiv-datamining/agents/
+!/ffxiv-datamining/references/
+!/check-dalamud-updates/agents/openai.yaml
+!/check-dalamud-updates/references/pr-activity.md
+!/check-dalamud-updates/scripts/collect_state.py
+!/check-dalamud-updates/scripts/compare_upload_tree.py
+!/check-dalamud-updates/SKILL.md
+!/check-dalamud-updates/tests/test_upload_tree.py
+!/check-plugin-updates/agents/openai.yaml
+!/check-plugin-updates/references/author-review.md
+!/check-plugin-updates/references/freshness-and-handoff.md
+!/check-plugin-updates/scripts/author_snapshot.py
+!/check-plugin-updates/scripts/resolve_findings.py
+!/check-plugin-updates/SKILL.md
+!/check-plugin-updates/tests/test_helpers.py
+!/dalamud-common-dll-research/agents/openai.yaml
+!/dalamud-common-dll-research/references/output-contract.md
+!/dalamud-common-dll-research/scripts/Compare-XivLauncherCommon.ps1
+!/dalamud-common-dll-research/scripts/Get-XivLauncherCommonStatus.ps1
+!/dalamud-common-dll-research/SKILL.md
+!/ffxiv-dalamud-plugin-builder/agents/openai.yaml
+!/ffxiv-dalamud-plugin-builder/references/plugin-workflow.md
+!/ffxiv-dalamud-plugin-builder/SKILL.md
+!/ffxiv-datamining/agents/openai.yaml
+!/ffxiv-datamining/references/index-contract.md
+!/ffxiv-datamining/references/native-evidence.md
+!/ffxiv-datamining/references/sources.md
+!/ffxiv-datamining/references/workflows.md
+!/ffxiv-datamining/SKILL.md
+
+!/dalamud-plugin-telementry-review/
+!/dalamud-plugin-telementry-review/agents/
+!/dalamud-plugin-telementry-review/assets/
+!/dalamud-plugin-telementry-review/references/
+!/dalamud-plugin-telementry-review/scripts/
+!/dalamud-plugin-telementry-review/SKILL.md
+!/dalamud-plugin-telementry-review/agents/openai.yaml
+!/dalamud-plugin-telementry-review/assets/telemetry.html
+!/dalamud-plugin-telementry-review/assets/viewer.html
+!/dalamud-plugin-telementry-review/references/binary-source-verification.md
+!/dalamud-plugin-telementry-review/references/report-contract.md
+!/dalamud-plugin-telementry-review/scripts/build_site.py
+
+# Local history and generated caches are never public skill artifacts.
+**/backups/
+**/__pycache__/
+**/.pytest_cache/
+*.py[cod]
+*.bak
+*.bak-*
+*.tmp
+*.temp
+*.log
+
+# Archives can bypass normal review and duplicate stale/private files.
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+
+# Credentials, local auth state, and account/runtime data.
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.kdbx
+*.db
+*.sqlite
+*.sqlite3
+auth.json
+credentials.json
+token.json
+tokens.json
+
+# Local export staging.
+.public-export-staging/
+
+# Machine configuration and generated local test inventories.
+**/.vscode/
+**/.idea/
+**/current functions/
+**/config.json
+**/config.toml
+**/config.yaml
+**/config.yml
+**/settings.json
+**/settings.toml
+**/appsettings.json
+**/appsettings.*.json
+
+!/.gitignore
+!/README.md
+!/LICENSE
